@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="76" y1="52" x2="638" y2="568" gradientUnits="userSpaceOnUse"><stop stop-color="#F6EDE0"/><stop offset="1" stop-color="#E6D2BA"/></linearGradient>
+    <linearGradient id="shield" x1="273" y1="120" x2="462" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#C97953"/><stop offset="1" stop-color="#8F342C"/></linearGradient>
+    <linearGradient id="screen" x1="177" y1="357" x2="546" y2="525" gradientUnits="userSpaceOnUse"><stop stop-color="#342C2A"/><stop offset="1" stop-color="#51413A"/></linearGradient>
+    <filter id="shadow" x="116" y="86" width="493" height="465" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <circle cx="360" cy="302" r="244" fill="#C4774D" fill-opacity=".08"/>
+  <circle cx="360" cy="302" r="205" stroke="#B87958" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 12"/>
+  <ellipse cx="363" cy="501" rx="224" ry="27" fill="#60412F" fill-opacity=".15" filter="url(#shadow)"/>
+  <path d="M187 342a18 18 0 0 1 18-18h300a18 18 0 0 1 18 18v148H187V342Z" fill="url(#screen)"/>
+  <rect x="203" y="340" width="304" height="131" rx="8" fill="#F3E9DC"/>
+  <rect x="219" y="356" width="272" height="98" rx="5" fill="#E9DED0"/>
+  <path d="m193 490 9 20c2 5 7 8 13 8h278c6 0 11-3 13-8l9-20H193Z" fill="#8C6C58"/>
+  <rect x="319" y="494" width="58" height="5" rx="2.5" fill="#DCC8B5"/>
+  <path d="M356 372c-25 20-44 25-65 29v28c0 45 27 75 65 94 38-19 65-49 65-94v-28c-21-4-40-9-65-29Z" fill="url(#shield)"/>
+  <path d="m328 427 19 19 40-43" stroke="#FFF8EF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="351" cy="201" r="103" fill="#F8F0E5" stroke="#C99A7A" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="351" cy="201" r="84" fill="#EFE0CE"/>
+  <path d="M351 132c-21 16-37 21-56 24v26c0 40 24 66 56 83 32-17 56-43 56-83v-26c-19-3-35-8-56-24Z" fill="url(#shield)"/>
+  <path d="m329 179 16 16 31-33" stroke="#FFF8EF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="510" cy="231" r="16" fill="#F8F2E9" stroke="#D6B59B" stroke-width="2"/><path d="m504 231 4 4 8-9" stroke="#A84B39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="200" cy="222" r="7" fill="#C4774D"/><circle cx="497" cy="119" r="5" fill="#A84B39"/><circle cx="181" cy="288" r="4" fill="#A84B39"/>
+  <path d="M126 125h58M155 96v58M559 335h34M576 318v34" stroke="#B87958" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  <rect x="218" y="358" width="68" height="5" rx="2.5" fill="#C4774D" fill-opacity=".55"/><rect x="218" y="375" width="115" height="5" rx="2.5" fill="#A69484" fill-opacity=".55"/><rect x="218" y="392" width="89" height="5" rx="2.5" fill="#A69484" fill-opacity=".4"/>
+</svg>

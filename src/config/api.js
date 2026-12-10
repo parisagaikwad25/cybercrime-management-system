@@ -18,4 +18,6 @@ export const apiEndpoints = {
   investigations: '/investigations',
   responseActions: '/response-actions',
   auditLogs: '/audit-logs',
+  authLogin: env.VITE_API_LOGIN_PATH || '/auth/login',
+  authLogout: env.VITE_API_LOGOUT_PATH || '/auth/logout',
 };

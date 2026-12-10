@@ -19,6 +19,7 @@ export async function request(path, { method = 'GET', body, headers = {}, timeou
     const response = await fetch(`${apiConfig.baseUrl}${path}`, {
       method,
       signal: controller.signal,
+      credentials: 'include',
       headers: {
         ...(body == null || isFormData ? {} : { 'Content-Type': 'application/json' }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

@@ -2,7 +2,9 @@
 
 ## 1. Project overview
 
-CyberShield is a frontend-only incident management demo. It is a React single-page application built with Vite. In seed mode, it shows bundled example records and holds supported changes in browser memory for the current session. It is not an authentication system and does not persist records to a database.
+CyberShield is a React single-page application built with Vite. The public client portal offers reporting, session-only complaint lookup, safety guidance, and contact information. A submitted report creates linked client and incident rows in shared in-memory demo data; staff inbox actions add assignment, investigation, response-action, and audit records, and status changes are reflected in the client tracking view. Staff routes now require a backend-validated sign-in response to render. No demo password is embedded in the frontend. Sample records and supported demo changes are held in browser memory; reports and staff records are not persisted to a database or synchronized between devices.
+
+Do not use the demo form for real personal, financial, or evidence data. File selection is a visual interface only. Complaint tracking searches only the reports held in the current page session and does not provide secure identity verification. Replace the placeholder contact information and connect a secured backend before using the site for real reporting. The frontend route guard is only a user-interface layer; the authentication server must enforce roles on every protected API endpoint.
 
 ## 2. Technology stack and versions
 
@@ -26,7 +28,7 @@ The project was built with Node.js 26.14.0 and npm 11.21.3. Vite 6 supports mode
 
 ```text
 src/
-  components/       Sidebar and reusable data table
+  components/       Client portal, staff sidebar, error boundary, and data table
   config/           Frontend API and seed settings
   data/             SQL-derived sample records
   services/         Shared HTTP client and record service
@@ -66,8 +68,12 @@ Open the local URL printed by Vite. To stop the server, press `Ctrl+C` in that t
 |---|---|---|
 | `VITE_ENABLE_SEED_DATA` | Uses bundled records when `true`; requests records from the API when `false` | `true` |
 | `VITE_API_BASE_URL` | Backend API base URL, including any API prefix | `http://localhost:8000/api` |
+| `VITE_API_LOGIN_PATH` | Staff login endpoint path | `/auth/login` |
+| `VITE_API_LOGOUT_PATH` | Staff logout endpoint path | `/auth/logout` |
 
 Vite exposes `VITE_` variables in browser code. Put only public configuration here. Never add passwords, private API keys, database credentials, or signing secrets.
+
+Staff sign-in sends the entered email and password to the configured login endpoint over the API connection. The backend should validate the credentials, set an `HttpOnly; Secure; SameSite` session cookie, and return `{ "data": { "user": { "id": "...", "name": "...", "role": "administrator" } } }` (use `analyst` for investigator accounts). Logout is sent to the configured logout path. The API must enable credentialed CORS for the exact frontend origin and independently authorize every protected data request. Do not implement staff authorization only in browser code.
 
 ## 8. Enable or disable seed data
 
