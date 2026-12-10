@@ -1,48 +1,27 @@
-# CyberShield — Cyber Security Incident Management
+# CyberShield Incident Management
 
-A frontend-only case management interface for a college DBMS project. The app uses static records transcribed from the supplied MySQL script. It does not connect to a database or use a backend or API. Form changes are held in React state for the current browser session.
+CyberShield is a React and Vite case management frontend for a college DBMS project. By default, it uses sample records derived from the supplied SQL script. The UI can also load records from a future backend API.
 
-## Technologies
+## Stack
 
-- React 18 and Vite
-- JavaScript, HTML5 and CSS3
-- Lucide React icons
-- Recharts visualizations
-
-## Features
-
-- Dashboard totals and charts calculated from the sample records
-- 11 navigable database modules with search, sortable columns and filters
-- Incident case files showing the related client, device, assigned analyst, findings, response actions and audit history
-- Local incident status updates and add forms for incidents and clients
-- Responsive investigation themed layout
-
-## Project structure
-
-```text
-public/                 (available for static assets)
-src/
-  components/           Shared sidebar and data table
-  data/mockData.js      SQL-derived static sample records
-  App.jsx               Navigation, dashboard, modules and dialogs
-  main.jsx              React entry point
-  styles.css            Responsive application styles
-index.html
-package.json
-README.md
-```
+- React 18, Vite 6, JavaScript, and CSS
+- Recharts and Lucide React
+- npm (`package-lock.json`)
 
 ## Run locally
 
-Install a current Node.js LTS release, then from the project directory run:
-
 ```bash
-npm install
+npm ci
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create a production bundle, run `npm run build`; `npm run preview` serves that bundle locally.
+Use `npm run build` to create the production bundle and `npm run preview` to serve it locally.
 
-## Data notes
+## Seed data and backend
 
-The supplied script contains 11 tables and the sample records are kept in `src/data/mockData.js`. The audit log inserts omit timestamp values and rely on the SQL `CURRENT_TIMESTAMP` default, so the mock data labels those values as database defaults instead of inventing times. Newly added records and status changes are temporary React state and reset on reload. This project does not implement MySQL connectivity, authentication, APIs, or server-side behavior.
+`VITE_ENABLE_SEED_DATA=true` (the default) loads local sample data. Demo changes are held in React state and reset on reload. When reporting an incident, choose **Add a new client…** to enter a customer name and contact details in the same form.
+
+Set `VITE_ENABLE_SEED_DATA=false` and configure `VITE_API_BASE_URL` to load from a backend. API endpoint paths and the shared HTTP client are centralized in `src/config/api.js` and `src/services/`. See [deployment.md](deployment.md) for the expected API response shape, Vercel setup, and GitHub workflow.
+
+This repository does not contain a backend, database, or login system. Do not place private credentials in `VITE_` environment variables.
