@@ -197,3 +197,96 @@
 @media(max-width:520px){.client-footer-main{grid-template-columns:1fr}.modal .detail-lead>span{grid-template-columns:1fr}}
 .sidebar-account{margin-top:auto}
 .sidebar-foot{margin-top:8px}
+
+/* Photo-led cybersecurity landing page and purposeful motion */
+.client-hero{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(350px,.9fr);min-height:min(760px,calc(100vh - 82px));padding:clamp(62px,8vw,112px) clamp(26px,8vw,120px);gap:clamp(35px,6vw,95px);background-image:linear-gradient(90deg,rgba(247,241,231,.97) 0%,rgba(245,235,220,.91) 52%,rgba(234,214,190,.79) 100%),url('/cybershield-hero.jpg');background-size:cover;background-position:center,50% 50%;animation:hero-photo-drift 24s ease-in-out infinite alternate}
+.client-hero-copy{max-width:790px;animation:hero-copy-enter .85s cubic-bezier(.2,.8,.2,1) both}\n.client-hero .client-kicker{color:#a44b37;font-size:12px}\n.client-hero h1{color:#302620}\n.client-hero h1 em{background:linear-gradient(95deg,#a94c38,#c56e4a 72%,#d39a62);background-clip:text;-webkit-background-clip:text;color:transparent}\n.client-hero-copy>p{color:#66564a}\n.client-hero .client-trust-note{color:#746457}\n.client-hero .client-primary{background:linear-gradient(110deg,#a94335,#c26146);border:0;box-shadow:0 10px 28px #6d35252a}\n.client-hero .client-primary:hover{background:linear-gradient(110deg,#92372d,#ae513c)}\n.client-hero .client-secondary{color:#514238;background:#fffaf2e8;border-color:#d8c8b6}\n.client-hero .client-secondary:hover{background:#fffdf9}
+.client-hero .client-kicker{color:#48e4bd;font-size:12px}
+.client-hero h1{max-width:780px;color:#f6f8fb;font-size:clamp(46px,6.1vw,82px);line-height:1.02;letter-spacing:-.06em}
+.client-hero h1 em{background:linear-gradient(95deg,#1bc99b,#4c9bea 72%,#8070f2);background-clip:text;-webkit-background-clip:text;color:transparent}
+.client-hero-copy>p{max-width:700px;color:#c7d4df;font-size:17px;line-height:1.8}
+.client-hero .client-trust-note{color:#c2ccd6;font-size:13px}
+.client-hero .client-primary{background:linear-gradient(110deg,#119e80,#3a72df);border:0;box-shadow:0 10px 28px #081b355c}
+.client-hero .client-primary:hover{background:linear-gradient(110deg,#0d8c71,#315fc5)}
+.client-hero .client-secondary{color:#f4f7fa;background:#111b28d9;border-color:#d5e0ed55}
+.client-hero .client-secondary:hover{background:#1b2938}
+.hero-action-panel{align-self:center;padding:27px 28px;border:1px solid #e3d2bf;border-radius:18px;background:linear-gradient(145deg,#fffaf2f2,#f4e9d9ed);box-shadow:0 24px 70px #684b3026;backdrop-filter:blur(14px);animation:hero-panel-enter 1s .12s cubic-bezier(.2,.8,.2,1) both}
+.hero-panel-head{display:flex;align-items:center;gap:13px;padding-bottom:21px;border-bottom:1px solid #e6d8c9;color:#352a23}
+.hero-panel-head>span{width:46px;height:46px;display:grid;place-items:center;border:1px solid #d9bda8;border-radius:14px;background:#f2e1d0;color:#a44b37}
+.hero-panel-head b,.hero-panel-head small{display:block}.hero-panel-head b{font-size:19px}.hero-panel-head small{margin-top:4px;color:#78685b;font-size:13px}
+.hero-panel-list{display:grid;gap:0}
+.hero-panel-list article{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:17px 0;border-bottom:1px solid #e8ddd0;animation:hero-row-enter .55s both}
+.hero-panel-list article:nth-child(2){animation-delay:.15s}.hero-panel-list article:nth-child(3){animation-delay:.3s}
+.hero-panel-list article>span{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#f1e2d3;color:#a44b37;font:600 12px var(--mono)}
+.hero-panel-list b,.hero-panel-list small{display:block}.hero-panel-list b{color:#3b3029;font-size:15px}.hero-panel-list small{margin-top:4px;color:#78685b;font-size:12px;line-height:1.5}
+.hero-panel-foot{display:flex;align-items:center;gap:9px;margin-top:17px;color:#756457;font-size:12px}
+.hero-panel-foot i{width:8px;height:8px;border-radius:50%;background:#b86748;box-shadow:0 0 0 5px #b8674821;animation:status-pulse 1.8s ease-in-out infinite}
+.response-guide-section{padding-top:76px;padding-bottom:76px;background:linear-gradient(180deg,#f7f2e9,#f0e7da)}
+.response-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.response-guide-grid article{position:relative;min-height:240px;padding:25px;border:1px solid #e3d8ca;border-radius:12px;background:#fffdf9;box-shadow:0 8px 26px #3422160b;transition:transform .25s,box-shadow .25s,border-color .25s;animation:card-enter .6s both}
+.response-guide-grid article:nth-child(2){animation-delay:.12s}.response-guide-grid article:nth-child(3){animation-delay:.24s}
+.response-guide-grid article:hover{transform:translateY(-6px);border-color:#b9876d;box-shadow:0 18px 35px #2c1b1330}
+.response-step{position:absolute;top:20px;right:22px;color:#b4a493;font:12px var(--mono)}
+.response-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#f3e4d5,#ead5c1);color:#a54636}
+.response-guide-grid h3{margin:19px 0 9px;color:#352b26;font:600 20px 'Space Grotesk',sans-serif}
+.response-guide-grid p{margin:0;color:#786b60;font-size:14px;line-height:1.75}
+.workflow-section{background:#f8f5ef}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #e4dbcf;border-radius:12px;overflow:hidden;background:#fffdf9}
+.workflow-grid article{padding:24px 26px;transition:background .2s,transform .2s}
+.workflow-grid article+article{border-left:1px solid #e9e1d7}
+.workflow-grid article:hover{background:#f4ede3;transform:translateY(-3px)}
+.workflow-grid article>span{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#12322f;color:#55ddba;font:600 12px var(--mono)}
+.workflow-grid h3{margin:17px 0 7px;font:600 18px 'Space Grotesk',sans-serif;color:#382f29}
+.workflow-grid p{margin:0;color:#796d63;font-size:14px;line-height:1.7}
+.workflow-note{display:flex;align-items:center;gap:9px;margin:15px 0 0;color:#776a5f;font-size:13px}
+.workflow-note svg{flex:none;color:#9c4b39}
+.faq-section{background:#f1e9dd}
+.faq-list{display:grid;gap:11px;max-width:980px}
+.faq-list details{border:1px solid #e2d6c8;border-radius:9px;background:#fffdf9;transition:box-shadow .2s,border-color .2s}
+.faq-list details[open]{border-color:#bd9274;box-shadow:0 10px 24px #35241819}
+.faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 21px;list-style:none;color:#43372f;font-size:16px;font-weight:700;cursor:pointer}
+.faq-list summary::-webkit-details-marker{display:none}.faq-list summary svg{flex:none;color:#a34c39;transition:transform .2s}.faq-list details[open] summary svg{transform:rotate(90deg)}
+.faq-list details>p{margin:0;padding:0 21px 20px;color:#76695f;font-size:14px;line-height:1.75;animation:faq-open .22s ease-out}
+.scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.crime-card-detail summary{transition:background .2s}.crime-card-detail:hover summary{background:#fffaf3}
+.crime-card-detail[open] .incident-illustration svg{animation:icon-pop .5s cubic-bezier(.2,.8,.2,1)}
+.client-primary svg,.client-secondary svg,.client-text-link svg{transition:transform .2s}
+.client-primary:hover svg,.client-secondary:hover svg,.client-text-link:hover svg{transform:translateX(3px)}
+.client-footer{border-top:1px solid #ffffff20}
+@keyframes hero-photo-drift{from{background-position:center,48% 48%}to{background-position:center,53% 52%}}
+@keyframes hero-copy-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-panel-enter{from{opacity:0;transform:translate3d(20px,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes hero-row-enter{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes card-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes status-pulse{50%{box-shadow:0 0 0 9px #b8674805;opacity:.75}}
+@keyframes faq-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes icon-pop{0%{transform:scale(.82);opacity:.5}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@media(max-width:900px){.client-hero{grid-template-columns:1fr;min-height:unset;padding:72px 7vw;gap:35px;background-position:center,58% center}.client-hero-copy{max-width:760px}.hero-action-panel{width:min(100%,650px)}.response-guide-grid{grid-template-columns:1fr 1fr}.workflow-grid{grid-template-columns:1fr}.workflow-grid article+article{border-left:0;border-top:1px solid #e9e1d7}}
+@media(max-width:600px){.client-hero{padding:58px 22px;background-position:center,62% center}.client-hero h1{font-size:clamp(43px,12vw,60px)}.client-hero-copy>p{font-size:15px}.hero-action-panel{padding:21px}.hero-panel-head b{font-size:17px}.response-guide-grid{grid-template-columns:1fr}.response-guide-grid article{min-height:unset;padding:21px}.faq-list summary{padding:16px;font-size:14px}.faq-list details>p{padding:0 16px 17px}.workflow-grid article{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scroll-reveal{opacity:1;transform:none}}
+
+/* Keep the photo and motion within CyberShield's warm beige palette */
+.client-hero{background-image:linear-gradient(90deg,rgba(247,241,231,.97) 0%,rgba(245,235,220,.91) 52%,rgba(234,214,190,.79) 100%),url('/cybershield-hero.jpg')}
+.client-hero .client-kicker{color:#a44b37}.client-hero h1{color:#302620}.client-hero h1 em{background:linear-gradient(95deg,#a94c38,#c56e4a 72%,#d39a62);background-clip:text;-webkit-background-clip:text;color:transparent}
+.client-hero-copy>p{color:#66564a}.client-hero .client-trust-note{color:#746457}
+.client-hero .client-primary{background:linear-gradient(110deg,#a94335,#c26146);border:0;box-shadow:0 10px 28px #6d35252a}.client-hero .client-primary:hover{background:linear-gradient(110deg,#92372d,#ae513c)}
+.client-hero .client-secondary{color:#514238;background:#fffaf2e8;border-color:#d8c8b6}.client-hero .client-secondary:hover{background:#fffdf9}
+.hero-action-panel{border-color:#e3d2bf;background:linear-gradient(145deg,#fffaf2f2,#f4e9d9ed);box-shadow:0 24px 70px #684b3026}
+.hero-panel-head{border-bottom-color:#e6d8c9;color:#352a23}.hero-panel-head>span{border-color:#d9bda8;background:#f2e1d0;color:#a44b37}.hero-panel-head small{color:#78685b}
+.hero-panel-list article{border-bottom-color:#e8ddd0}.hero-panel-list article>span{background:#f1e2d3;color:#a44b37}.hero-panel-list b{color:#3b3029}.hero-panel-list small,.hero-panel-foot{color:#78685b}
+.hero-panel-foot i{background:#b86748;box-shadow:0 0 0 5px #b8674821}
+@keyframes status-pulse{50%{box-shadow:0 0 0 9px #b8674805;opacity:.75}}
+
+/* Photo cards retain the established beige, terracotta and brown palette */
+.workflow-grid article{padding:0 0 24px;background:#fffdf9;overflow:hidden}.workflow-card-photo{display:block;width:100%;height:174px;object-fit:cover;object-position:center 45%;transition:transform .45s ease}.workflow-grid article:hover .workflow-card-photo{transform:scale(1.035)}.workflow-grid article>span,.workflow-grid article>h3,.workflow-grid article>p{margin-left:24px;margin-right:24px}.workflow-grid article>span{margin-top:19px;background:#f2dfcc;color:#a44b37;border:1px solid #e5cbb5}.workflow-grid h3{margin-top:14px}.workflow-grid article>p{margin-bottom:0}
+.crime-card-detail summary{padding:0 0 18px;overflow:hidden}.crime-card-photo{display:block;height:145px;margin-bottom:16px;overflow:hidden;background:#ead7c0}.crime-card-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.crime-card-detail:hover .crime-card-photo img{transform:scale(1.04)}.crime-card-detail summary>.crime-icon{margin:0 18px}.crime-card-detail summary h3,.crime-card-detail summary p,.crime-card-detail summary>.crime-card-hint{margin-left:18px;margin-right:18px}.workflow-section{background:#f8f5ef}.workflow-grid article>span{background:#f2dfcc!important;color:#a44b37!important;border-color:#e5cbb5!important}
+/* Hero photo uses warm imagery with a clear, high contrast beige text area */
+.client-hero{background-image:linear-gradient(90deg,#f7f1e7 0%,rgba(247,241,231,.98) 34%,rgba(247,241,231,.78) 55%,rgba(247,241,231,.14) 100%),url('/incident-phishing.jpg')!important;background-position:center,57% 38%!important;background-size:cover!important}
+
+
+.crime-card-photo img{object-position:center 38%}
+
+
+.workflow-grid article{padding:24px 26px}.workflow-grid article>span{margin:0;width:35px;height:35px}.workflow-grid article>h3,.workflow-grid article>p{margin-left:0;margin-right:0}.workflow-grid h3{margin-top:17px}.workflow-card-photo{display:none}
+
