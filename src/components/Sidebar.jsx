@@ -1,14 +1,14 @@
 import React from 'react';
-import { Activity, BriefcaseBusiness, Building2, ClipboardList, FileClock, FileSearch, HardDrive, LayoutDashboard, ListChecks, ShieldAlert, ShieldCheck, Users, UserRound, X, Home, Bell, LogOut } from 'lucide-react';
+import { Activity, BriefcaseBusiness, Building2, ClipboardList, FileClock, FileSearch, HardDrive, LayoutDashboard, ListChecks, ShieldCheck, Users, UserRound, X, Home, Bell, LogOut } from 'lucide-react';
 
 const adminGroups = [
-  ['Overview', [['Dashboard', LayoutDashboard], ['New Complaints', ShieldAlert], ['Case Management', ClipboardList]]],
+  ['Overview', [['Dashboard', LayoutDashboard], ['Case Management', ClipboardList]]],
   ['People', [['Clients', Users], ['Security Analysts', UserRound]]],
   ['Investigation Operations', [['Incident Assignments', ClipboardList], ['Investigations', BriefcaseBusiness], ['Response Actions', ListChecks]]],
   ['Administration', [['Departments', Building2], ['Devices', HardDrive], ['Incident Types', FileSearch], ['Severity Levels', Activity], ['Audit Logs', FileClock]]],
 ];
 const analystGroups = [
-  ['Overview', [['Dashboard', LayoutDashboard], ['New Complaints', ShieldAlert], ['Case Management', ClipboardList]]],
+  ['Overview', [['Dashboard', LayoutDashboard], ['Case Management', ClipboardList]]],
   ['People', [['Clients', Users], ['Security Analysts', UserRound]]],
   ['Investigation Operations', [['Incident Assignments', ClipboardList], ['Investigations', BriefcaseBusiness], ['Response Actions', ListChecks]]],
 ];

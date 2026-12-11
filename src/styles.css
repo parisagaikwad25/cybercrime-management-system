@@ -381,6 +381,15 @@
 @keyframes info-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.client-contact-grid,.client-incident-grid{grid-template-columns:1fr}.client-contact-grid>label,.client-contact-grid>label:nth-child(3){grid-column:1}.client-incident-grid>label:nth-child(3){max-width:none}.report-form-submit p{max-width:100%}.client-report-form{padding:25px 19px}}
 @media(prefers-reduced-motion:reduce){.client-report-form *,.client-report-form *:before,.client-report-form *:after,.client-site .demo-warning,.client-site .crime-card,.client-site .workflow-grid article,.client-site .safety-guide-card,.client-site .contact-guidance-grid article,.client-site .track-result,.client-site .report-confirmation{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Keep dashboard charts aligned and use the available graph space evenly. */
+.chart-grid{align-items:stretch}
+.chart-grid>.chart-panel{display:flex;flex-direction:column;align-self:stretch;height:100%;min-height:0}
+.chart-panel>.donut-wrap{flex:1 1 205px;min-height:205px}
+.chart-panel>.chart{flex:1 1 255px;min-height:255px}
+.chart-panel.type-panel>.chart{flex-basis:305px;min-height:305px}
+.chart-panel>.severity-key{margin-top:auto;padding-top:10px}
+@media(max-width:760px){.chart-grid>.chart-panel{height:auto}.chart-panel>.donut-wrap{flex:none;height:205px}.chart-panel>.chart{flex:none;height:255px}.chart-panel.type-panel>.chart{height:300px}}
 /* Tighter incident chooser; clicking a card preselects its type and jumps to the form. */
 .crime-section{padding-top:34px;padding-bottom:34px}
 .crime-section .client-section-head{margin-bottom:16px}
@@ -451,6 +460,29 @@
 @media(max-width:980px){.client-footer-main{grid-template-columns:1.2fr 1fr;gap:34px}.client-footer-about>p{max-width:460px}}
 @media(max-width:760px){.client-header{gap:9px}.client-staff-link{min-height:36px;padding:0 9px;font-size:9px}.client-footer-main{grid-template-columns:1fr 1fr;padding:36px 22px;gap:28px 22px}.client-footer-about{grid-column:1/-1}.client-footer-bottom{padding:14px 22px;align-items:flex-start;flex-direction:column}.client-footer-bottom>span:last-child{text-align:left}}
 @media(max-width:520px){.client-header{gap:7px}.client-brand{gap:7px}.client-brand b{font-size:12px}.client-brand small{font-size:7px}.client-staff-link{font-size:8px;gap:5px;padding:0 8px}.client-staff-link svg{width:15px}.client-menu-toggle{padding:6px}.client-footer-main{grid-template-columns:1fr;padding:31px 18px;gap:25px}.client-footer-about{grid-column:auto}.client-footer-column h3{margin-bottom:12px}}
+/* Landing page: bring the content closer to the edges on wide screens while
+   keeping one consistent gutter across each section. */
+.client-site{--landing-gutter:clamp(28px,4.25vw,78px)}
+.client-hero{padding-left:var(--landing-gutter);padding-right:var(--landing-gutter);grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:clamp(28px,4vw,64px)}
+.client-section,.client-quick-links{padding-left:var(--landing-gutter);padding-right:var(--landing-gutter)}
+.client-safety-strip{margin-left:var(--landing-gutter);margin-right:var(--landing-gutter)}
+.client-footer-main,.client-footer-bottom{padding-left:var(--landing-gutter);padding-right:var(--landing-gutter)}
+
+/* A compact response roadmap gives the hero panel clearer hierarchy and weight. */
+.hero-action-panel{width:min(100%,560px);justify-self:end;align-self:center;padding:0;overflow:hidden;border:1px solid #e1cbb5;border-radius:18px;background:#fffaf2;box-shadow:0 26px 72px #49322230;backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.2,.7,.25,1),box-shadow .45s ease}
+.hero-action-panel:hover{transform:translateY(-4px);box-shadow:0 32px 82px #4932223b}
+.hero-panel-head{min-height:88px;padding:19px 25px;border:0;background:linear-gradient(115deg,#342923,#51372d);color:#fff8ee}
+.hero-panel-head>span{width:46px;height:46px;border-color:#edb18b55;background:#c4774d22;color:#f0b58e}
+.hero-panel-head b{font-size:18px;letter-spacing:-.02em}.hero-panel-head small{color:#ddc6b2}
+.hero-panel-list{padding:6px 25px 0}
+.hero-panel-list article{grid-template-columns:38px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid #eee2d4;transition:transform .3s ease,padding-left .3s ease}
+.hero-panel-list article:hover{transform:translateX(4px)}
+.hero-panel-list article>span{width:34px;height:34px;border-radius:50%;background:#f4e5d6;color:#a54835;font-size:11px}
+.hero-panel-list b{font-size:14px;color:#382c25}.hero-panel-list small{font-size:12px;color:#817064}
+.hero-panel-foot{margin:0;padding:14px 25px 17px;background:#f7efe4;color:#806d5c;font-size:11px}
+@media(max-width:900px){.client-site{--landing-gutter:clamp(22px,5vw,42px)}.client-hero{grid-template-columns:1fr;gap:30px}.hero-action-panel{justify-self:start;width:min(100%,620px)}}
+@media(max-width:600px){.client-site{--landing-gutter:20px}.client-hero{padding-top:48px;padding-bottom:42px}.hero-panel-head{padding:17px 18px}.hero-panel-list{padding:4px 18px 0}.hero-panel-foot{padding:13px 18px 15px}.hero-panel-list article{gap:11px;padding:13px 0}}
+@media(prefers-reduced-motion:reduce){.hero-action-panel,.hero-panel-list article{animation:none!important;transition:none!important}.hero-action-panel:hover,.hero-panel-list article:hover{transform:none}}
 /* Branded opening sequence and moving safety ticker. */
 .cyber-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#211d1b;color:#f7f1e9;animation:intro-screen-out .45s 2.25s ease forwards}
 .cyber-intro-content{width:min(90vw,440px);display:flex;align-items:center;flex-direction:column;text-align:center;animation:intro-mark-in .7s cubic-bezier(.2,.8,.2,1) both}
@@ -476,3 +508,78 @@
 @media(prefers-reduced-motion:reduce){.cyber-intro,.cyber-intro-content,.cyber-intro-mark,.cyber-intro-loader span,.cyber-ticker-track{animation:none!important}.cyber-intro{animation:intro-screen-out .2s .25s ease forwards}.cyber-intro-loader span{transform:scaleX(1)}}
 /* Use the full desktop header width: brand left, navigation and staff access right. */
 @media(min-width:1081px){.client-header{padding-inline:clamp(16px,2vw,34px);justify-content:space-between}.client-brand{margin-right:auto}.client-nav{margin-left:auto}.client-staff-link{margin-left:clamp(8px,1vw,18px)}}
+
+/* Abstract guidance visual, aligned report fields, and consistent page gutters. */
+.hero-action-panel{padding:0;overflow:hidden}
+.hero-visual-panel{position:relative;min-height:clamp(260px,27vw,340px);display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle at 50% 42%,#f0b58e2b 0 9%,transparent 9.5%),radial-gradient(circle at 50% 42%,transparent 0 25%,#e8b18a30 25.5% 26%,transparent 26.5%),linear-gradient(145deg,#302722,#563b30 58%,#754a37)}
+.hero-visual-orbit{position:absolute;left:50%;top:44%;width:175px;height:175px;border:1px solid #f0b58e42;border-radius:50%;transform:translate(-50%,-50%)}
+.hero-orbit-two{width:235px;height:235px;border-color:#f0b58e22}
+.hero-visual-shield{position:absolute;left:50%;top:44%;width:92px;height:92px;display:grid;place-items:center;border:1px solid #edb18b66;border-radius:27px;background:linear-gradient(145deg,#593d31,#342a25);color:#f0b58e;box-shadow:0 16px 42px #1f130e80;transform:translate(-50%,-50%)}
+.hero-visual-panel .hero-image-caption{position:relative;background:linear-gradient(transparent,#21191455)}
+.hero-visual-panel .hero-image-link{position:relative;color:#f0b58e}
+.hero-image-caption{display:flex;align-items:center;gap:12px;padding:15px 19px 10px}
+.hero-image-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid #e5c7ae;border-radius:11px;background:#f7eadc;color:#a54835}
+.hero-image-caption b,.hero-image-caption small{display:block}
+.hero-image-caption b{color:#382c25;font-size:15px}
+.hero-image-caption small{margin-top:3px;color:#817064;font-size:11px}
+.hero-image-link{display:flex;align-items:center;gap:7px;margin:0 19px 16px;padding:0;border:0;background:none;color:#984432;font-size:11px;font-weight:700}
+.hero-image-link:hover{color:#6f2c25}
+.client-section{padding-top:40px;padding-bottom:40px}
+.client-page-wrap{width:100%;max-width:1380px;padding:28px clamp(28px,4.25vw,78px) 38px}
+.client-section-head{margin-bottom:18px}
+.client-page-intro{margin-bottom:22px}
+.client-report-form{padding:22px}
+.client-incident-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px 22px}
+.client-incident-grid>label:nth-child(3){max-width:none}
+.client-incident-grid>label{min-width:0;align-content:start}
+.report-form-heading{margin:20px 0 13px}
+.workflow-grid article{padding:19px 22px}
+.response-guide-grid{gap:13px}
+.response-guide-grid article{padding:20px}
+.safety-guide-grid,.contact-guidance-grid{gap:13px}
+.safety-guide-card,.contact-guidance-grid article{padding:18px}
+.faq-list details>p{padding-bottom:16px}
+.client-footer-main{padding-top:40px;padding-bottom:35px}
+@media(max-width:760px){.client-section{padding-top:32px;padding-bottom:32px}.client-page-wrap{padding:24px 22px 32px}.client-report-form{padding:17px}.workflow-grid article{padding:17px 18px}.client-incident-grid{grid-template-columns:1fr}.client-incident-grid>label{grid-column:1/-1}.hero-visual-panel{min-height:255px}.hero-image-caption{padding:13px 16px 8px}.hero-image-link{margin:0 16px 14px}}
+.client-hero{background-image:linear-gradient(90deg,rgba(247,241,231,.985) 0%,rgba(247,241,231,.94) 38%,rgba(247,241,231,.77) 67%,rgba(247,241,231,.52) 100%),url('/incident-phishing.jpg')!important}
+.hero-visual-panel{min-height:0;justify-content:flex-start;padding:0;border-color:#e1cbb566;background:transparent;box-shadow:0 22px 58px #49322236}
+.hero-justice-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:17px}
+
+/* Full-bleed cinematic home hero using the supplied Cyber Crime artwork. */
+.client-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:clamp(620px,calc(100svh - 119px),850px);padding:clamp(64px,8vw,112px) clamp(28px,7vw,112px);background-color:#e9ddc9;background-image:linear-gradient(90deg,rgba(247,243,235,.99) 0%,rgba(247,243,235,.97) 30%,rgba(247,243,235,.89) 43%,rgba(247,243,235,.68) 57%,rgba(247,243,235,.22) 76%,rgba(247,243,235,.04) 100%),url('/cyber-crime-justice-dashboard.png')!important;background-size:cover!important;background-position:center,center 48%!important;animation:none}
+.client-hero-copy{position:relative;z-index:1;width:min(100%,660px);max-width:660px}
+.client-hero h1{color:#292321}
+.client-hero h1 em{color:#a83d32}
+.client-hero-copy>p{color:#514943}
+.client-hero .client-kicker{color:#984336}
+.client-hero .client-primary{background:#a83d32;border-color:#a83d32;color:#fff}
+.client-hero .client-secondary{border-color:#bd795d;background:#f7f3ebd9;color:#51443c}
+.client-hero .client-trust-note{color:#62564e}
+@media(max-width:900px){.client-hero{min-height:680px;padding:68px clamp(28px,6vw,60px);background-image:linear-gradient(90deg,rgba(247,243,235,.98) 0%,rgba(247,243,235,.94) 42%,rgba(247,243,235,.76) 65%,rgba(247,243,235,.22) 100%),url('/cyber-crime-justice-dashboard.png')!important;background-position:center,59% center!important}}
+@media(max-width:600px){.client-hero{min-height:720px;padding:54px 22px 250px;align-items:start;background-image:linear-gradient(180deg,rgba(247,243,235,.99) 0%,rgba(247,243,235,.96) 43%,rgba(247,243,235,.8) 60%,rgba(247,243,235,.2) 100%),url('/cyber-crime-justice-dashboard.png')!important;background-position:center,59% bottom!important;background-size:cover!important}.client-hero-copy{width:100%}.client-hero h1{font-size:clamp(42px,11vw,58px);line-height:1.04}.client-hero-copy>p{font-size:15px;line-height:1.7}.client-hero .client-trust-note{align-items:flex-start;line-height:1.5}}
+
+/* Keep the incident report fields in clear, even rows at every viewport. */
+#report-form .client-report-form{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#report-form .client-report-form>.report-form-heading{margin:8px 0 18px}
+#report-form .client-contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px}
+#report-form .client-contact-grid>label,#report-form .client-contact-grid>label:nth-child(3){grid-column:auto;min-width:0}
+#report-form .client-incident-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px 20px}
+#report-form .client-incident-grid>label{max-width:none;min-width:0;align-content:start}
+#report-form .client-form-grid>label{gap:8px}
+#report-form .client-form-grid .field-label{min-height:1.5em}
+#report-form .client-form-grid input,#report-form .client-form-grid select,#report-form .client-form-grid textarea{width:100%;box-sizing:border-box}
+#report-form .client-incident-grid .client-form-wide{grid-column:1/-1}
+#report-form .client-form-grid textarea{min-height:170px}
+#report-form .evidence-input{width:100%;box-sizing:border-box}
+@media(max-width:900px){#report-form .client-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#report-form .client-contact-grid>label,#report-form .client-contact-grid>label:nth-child(3){grid-column:auto}}
+@media(max-width:760px){#report-form .client-contact-grid,#report-form .client-incident-grid{grid-template-columns:minmax(0,1fr);gap:15px}#report-form .client-contact-grid>label,#report-form .client-contact-grid>label:nth-child(3),#report-form .client-incident-grid>label,#report-form .client-incident-grid>.client-form-wide{grid-column:1}#report-form .client-form-grid .field-label{min-height:0}#report-form .client-form-grid textarea{min-height:145px}}
+
+/* Staff navigation stays off-canvas until the menu control is opened. */
+.sidebar{transform:translateX(-100%);transition:transform .24s ease;overflow:hidden;box-shadow:10px 0 40px #1b151333}
+.sidebar.mobile-open{transform:translateX(0)}
+.sidebar nav{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+.sidebar nav::-webkit-scrollbar{display:none;width:0;height:0}
+.main-area{margin-left:0}
+.menu-button{display:inline-grid;flex:none;margin-right:12px}
+.close-nav{display:inline-grid;margin-left:auto;color:#d7cbbd}
+.scrim.visible{display:block;position:fixed;inset:0;background:#1d171477;z-index:19}
